@@ -4,12 +4,14 @@ from bs4 import BeautifulSoup
 
 # ---------------------------------------------
 # function to get author link
+# ---------------------------------------------
 def get_author_link(url, quote):
     link = quote.find("a")["href"]
     return url+link
 
 # ---------------------------------------------
 # main function to scrape quotes from the website. page_number specifies how many pages to scrape
+# ---------------------------------------------
 def scrape_quotes(base_url, page_number):
     all_quotes = []
 
@@ -57,6 +59,7 @@ def scrape_quotes(base_url, page_number):
 
 # ---------------------------------------------
 # function to save scraped data into a json file
+# ---------------------------------------------
 def save_into_json_file(data, file_name):
     with open(file_name, 'w', encoding="utf-8") as f:
         json.dump(data, f, indent=4, ensure_ascii=False)
@@ -65,6 +68,7 @@ def save_into_json_file(data, file_name):
     
 # ---------------------------------------------
 # function to read json file and print data with specific tag
+# ---------------------------------------------
 def read_print_quotes_with_philosophy(file, tag):
     with open(file, 'r', encoding="utf-8") as f:
         quotes_data = json.load(f)

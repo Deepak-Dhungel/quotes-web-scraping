@@ -7,8 +7,6 @@ from config import BASE_URL, OUTPUT_FILE, PAGE_COUNT
 # Scrape quotes
 scraped_data = scrape_quotes(BASE_URL, PAGE_COUNT)  
 
-output_file = "scraped_data.json"  # name of the file where the data will be stored
-
 # Save scraped data into a JSON file
 save_into_json_file(scraped_data, OUTPUT_FILE)
 
